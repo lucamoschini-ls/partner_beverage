@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Nimbus 2026 — Confronto scenari</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  background: #F5F5F7;
+  color: #1A1A1A;
+  padding: 0;
+  line-height: 1.4;
+}
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+h2 { font-size: 16px; font-weight: 700; margin: 24px 0 12px; }
+h3 { font-size: 13px; font-weight: 700; margin: 16px 0 8px; color: #555; text-transform: uppercase; letter-spacing: 0.5px; }
+.subtitle { color: #666; font-size: 12px; margin-bottom: 20px; max-width: 900px; }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 0;
+  border-bottom: 2px solid #1A1A1A;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 10px 18px;
+  background: #E5E5E8;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  border-radius: 6px 6px 0 0;
+  border: 1px solid #D0D0D5;
+  border-bottom: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.tab:hover { background: #D5D5D8; }
+.tab.active {
+  background: #1A1A1A;
+  color: white;
+  border-color: #1A1A1A;
+}
+.tab .badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.tab.active .badge { background: rgba(255,255,255,0.25); }
+.tab:not(.active) .badge {
+  background: #1A1A1A;
+  color: white;
+}
+
+.tab-content {
+  display: none;
+  background: white;
+  padding: 24px;
+  border-radius: 0 0 8px 8px;
+  border: 1px solid #D0D0D5;
+  border-top: none;
+}
+.tab-content.active { display: block; }
+
+/* Top KPI bar */
+.kpi-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.kpi {
+  padding: 12px 14px;
+  background: #FAFAFC;
+  border: 1px solid #E5E5E8;
+  border-radius: 6px;
+}
+.kpi h4 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #666;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.kpi .val {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.kpi.green .val { color: #059669; }
+.kpi.orange .val { color: #EA580C; }
+.kpi.red .val { color: #DC2626; }
+.kpi .sub {
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+th {
+  background: #FAFAFC;
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #666;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid #E0E0E5;
+  position: sticky;
+  top: 0;
+}
+th.num { text-align: right; }
+th.center { text-align: center; }
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #F0F0F3;
+}
+td.num { text-align: right; }
+td.center { text-align: center; }
+td.muted { color: #888; }
+
+tr.cat-row td {
+  background: #F0F0F3;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 8px 12px;
+  border-top: 1px solid #E0E0E5;
+}
+tr.totals td {
+  background: #1A1A1A !important;
+  color: white !important;
+  border-top: 2px solid #1A1A1A;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 13px;
+}
+tr.subtotals td {
+  background: #FAFAFC;
+  font-weight: 600;
+  border-top: 1px solid #E5E5E8;
+}
+
+/* Source badges */
+.src {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.src-Diageo { background: #FFF3E0; color: #C2410C; }
+.src-Montenegro { background: #E8F5E9; color: #15803D; }
+.src-Martini { background: #FFE0E0; color: #B91C1C; }
+.src-Bernabei { background: #F0F0F3; color: #555; }
+.src-Partesa { background: #EDF2FF; color: #1D4ED8; }
+.src-Heineken { background: #ECFCCB; color: #4D7C0F; }
+
+/* Status colors */
+tr.row-ok { background: #F0FDF4; }
+tr.row-warn { background: #FFFBEB; }
+tr.row-err { background: #FEF2F2; }
+tr.row-substitution { background: #ECFDF5; }
+tr.row-na { color: #888; }
+
+td.delta-pos { color: #059669; font-weight: 700; }
+td.delta-neg { color: #DC2626; font-weight: 700; }
+td.delta-zero { color: #888; }
+
+/* Filters for custom tab */
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter-group label {
+  font-size: 11px;
+  color: #666;
+  margin-right: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+}
+.filter-group select {
+  padding: 6px 10px;
+  border: 1px solid #D0D0D5;
+  border-radius: 5px;
+  font-size: 13px;
+  background: white;
+  cursor: pointer;
+}
+
+/* Scenario cards */
+.scenario-summary {
+  background: #FAFAFC;
+  padding: 16px 18px;
+  border-radius: 8px;
+  border: 1px solid #E5E5E8;
+  margin-bottom: 20px;
+}
+.scenario-summary .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+.scenario-summary .row.bold { font-weight: 700; border-top: 1px solid #D0D0D5; padding-top: 8px; margin-top: 4px; }
+.scenario-summary .row.netto {
+  font-weight: 700;
+  font-size: 15px;
+  border-top: 2px solid #1A1A1A;
+  padding-top: 10px;
+  margin-top: 8px;
+}
+.scenario-summary .label { color: #555; }
+
+.note {
+  margin-top: 24px;
+  padding: 14px 16px;
+  background: #FAFAFC;
+  border: 1px solid #E5E5E8;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #555;
+  line-height: 1.6;
+}
+.note strong { color: #1A1A1A; }
+
+.cat-block {
+  background: white;
+  border: 1px solid #E5E5E8;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.cat-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #FAFAFC;
+  border-bottom: 1px solid #E5E5E8;
+}
+.cat-block-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cat-block-title strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+.cat-bar {
+  width: 200px;
+  height: 4px;
+  background: #E5E5E8;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.cat-bar-fill {
+  height: 100%;
+  transition: width 0.2s;
+}
+.cat-block-stats {
+  display: flex;
+  gap: 24px;
+}
+.cat-block-stats .stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.cat-block-stats .stat-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #999;
+  font-weight: 600;
+}
+.cat-block-stats .stat-val {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cat-table {
+  border: none;
+  border-radius: 0;
+  font-size: 12px;
+}
+.cat-table th {
+  background: #FFFFFF;
+  font-size: 9px;
+  padding: 6px 12px;
+  border-bottom: 1px solid #E5E5E8;
+  position: static;
+}
+.cat-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid #F5F5F8;
+}
+.cat-table tr:last-child td {
+  border-bottom: none;
+}
+.qty-cell {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.target-met { color: #059669; font-weight: 600; }
+.target-miss { color: #DC2626; font-weight: 600; }
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Nimbus 2026 — Confronto scenari beverage</h1>
+<div class="subtitle">Tre configurazioni di acquisto + dettagli per ciascuna offerta industria. S3 emerge come configurazione a costo netto minore.</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('overview')">Riepilogo</div>
+  <div class="tab" onclick="showTab('s1')">S1 — Bernabei + Martini</div>
+  <div class="tab" onclick="showTab('s2')">S2 — Solo Bernabei</div>
+  <div class="tab" onclick="showTab('s3')">S3 — Partesa + Diageo</div>
+  <div class="tab" onclick="showTab('diageo')">Offerta Diageo</div>
+  <div class="tab" onclick="showTab('martini')">Offerta Martini</div>
+  <div class="tab" onclick="showTab('montenegro_s1')">Mont (S1)</div>
+  <div class="tab" onclick="showTab('montenegro_s3')">Mont (S3)</div>
+  <div class="tab" onclick="showTab('custom')">Confronto custom</div>
+</div>
+
+<div id="tab-overview" class="tab-content active"></div>
+<div id="tab-s1" class="tab-content"></div>
+<div id="tab-s2" class="tab-content"></div>
+<div id="tab-s3" class="tab-content"></div>
+<div id="tab-diageo" class="tab-content"></div>
+<div id="tab-martini" class="tab-content"></div>
+<div id="tab-montenegro_s1" class="tab-content"></div>
+<div id="tab-montenegro_s3" class="tab-content"></div>
+<div id="tab-custom" class="tab-content"></div>
+
+</div>
+
+<script>
+const DATA = {
+  "s1": [
+    {
+      "name": "Pampero Blanco 1L",
+      "source": "Montenegro",
+      "qty": 135,
+      "size": 1.0,
+      "price": 12.69,
+      "cat": "Rum base"
+    },
+    {
+      "name": "Sopper Premium 70cl",
+      "source": "Montenegro",
+      "qty": 72,
+      "size": 0.7,
+      "price": 16.73,
+      "cat": "Gin base"
+    },
+    {
+      "name": "400 Conejos 70cl",
+      "source": "Montenegro",
+      "qty": 67,
+      "size": 0.7,
+      "price": 18.92,
+      "cat": "Mezcal"
+    },
+    {
+      "name": "Beluga Noble 70cl",
+      "source": "Montenegro",
+      "qty": 26,
+      "size": 0.7,
+      "price": 35.85,
+      "cat": "Vodka premium"
+    },
+    {
+      "name": "Select 1L",
+      "source": "Montenegro",
+      "qty": 150,
+      "size": 1.0,
+      "price": 13.94,
+      "cat": "Bitter scuro"
+    },
+    {
+      "name": "Jagermeister 1L",
+      "source": "Montenegro",
+      "qty": 60,
+      "size": 1.0,
+      "price": 15.74,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Montenegro 1L",
+      "source": "Montenegro",
+      "qty": 60,
+      "size": 1.0,
+      "price": 17.81,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Cointreau 1L",
+      "source": "Montenegro",
+      "qty": 18,
+      "size": 1.0,
+      "price": 21.6,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Limoncello Benvenuti 1L",
+      "source": "Montenegro",
+      "qty": 24,
+      "size": 1.0,
+      "price": 9.34,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Rosso Antico 75cl",
+      "source": "Montenegro",
+      "qty": 80,
+      "size": 0.75,
+      "price": 10.25,
+      "cat": "Vermouth rosso"
+    },
+    {
+      "name": "Bulleit Bourbon 70cl",
+      "source": "Montenegro",
+      "qty": 300,
+      "size": 0.7,
+      "price": 14.81,
+      "cat": "Whisky base"
+    },
+    {
+      "name": "The Botanist 70cl",
+      "source": "Montenegro",
+      "qty": 144,
+      "size": 0.7,
+      "price": 29.13,
+      "cat": "Gin premium"
+    },
+    {
+      "name": "1800 Silver 70cl",
+      "source": "Montenegro",
+      "qty": 215,
+      "size": 0.7,
+      "price": 20.24,
+      "cat": "Tequila base"
+    },
+    {
+      "name": "Dobel Diamante 70cl",
+      "source": "Montenegro",
+      "qty": 143,
+      "size": 0.7,
+      "price": 33.97,
+      "cat": "Tequila base"
+    },
+    {
+      "name": "42 Below 70cl",
+      "source": "Martini",
+      "qty": 30,
+      "size": 0.7,
+      "price": 20.67,
+      "cat": "Vodka base"
+    },
+    {
+      "name": "42 Below 1L",
+      "source": "Martini",
+      "qty": 350,
+      "size": 1.0,
+      "price": 20.02,
+      "cat": "Vodka base"
+    },
+    {
+      "name": "Angel's Envy Bourbon 70cl",
+      "source": "Martini",
+      "qty": 6,
+      "size": 0.7,
+      "price": 50.0,
+      "cat": "Whisky premium"
+    },
+    {
+      "name": "Bacardi Gold 1L",
+      "source": "Martini",
+      "qty": 145,
+      "size": 1.0,
+      "price": 17.53,
+      "cat": "Rum base"
+    },
+    {
+      "name": "Bacardi Superior 1L",
+      "source": "Martini",
+      "qty": 100,
+      "size": 1.0,
+      "price": 16.12,
+      "cat": "Rum base"
+    },
+    {
+      "name": "Bombay Sapphire 70cl",
+      "source": "Martini",
+      "qty": 50,
+      "size": 0.7,
+      "price": 22.58,
+      "cat": "Gin base"
+    },
+    {
+      "name": "Bombay Sapphire 1L",
+      "source": "Martini",
+      "qty": 1000,
+      "size": 1.0,
+      "price": 19.99,
+      "cat": "Gin base"
+    },
+    {
+      "name": "Bombay Sapphire Premier Cru 70cl",
+      "source": "Martini",
+      "qty": 50,
+      "size": 0.7,
+      "price": 30.0,
+      "cat": "Gin premium"
+    },
+    {
+      "name": "Cazadores 70cl",
+      "source": "Martini",
+      "qty": 300,
+      "size": 0.7,
+      "price": 26.1,
+      "cat": "Tequila base"
+    },
+    {
+      "name": "Grey Goose 70cl",
+      "source": "Martini",
+      "qty": 30,
+      "size": 0.7,
+      "price": 33.9,
+      "cat": "Vodka premium"
+    },
+    {
+      "name": "Leblon Cachaca 70cl",
+      "source": "Martini",
+      "qty": 6,
+      "size": 0.7,
+      "price": 25.0,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "Martini Bianco 1L",
+      "source": "Martini",
+      "qty": 20,
+      "size": 1.0,
+      "price": 7.92,
+      "cat": "Vermouth altri"
+    },
+    {
+      "name": "Martini NA Floreale 75cl",
+      "source": "Martini",
+      "qty": 6,
+      "size": 0.75,
+      "price": 10.0,
+      "cat": "Vermouth altri"
+    },
+    {
+      "name": "Martini NA Vibrante 75cl",
+      "source": "Martini",
+      "qty": 6,
+      "size": 0.75,
+      "price": 10.0,
+      "cat": "Vermouth altri"
+    },
+    {
+      "name": "Mart Riserva Speciale Bitter 70cl",
+      "source": "Martini",
+      "qty": 500,
+      "size": 0.7,
+      "price": 11.5,
+      "cat": "Bitter scuro"
+    },
+    {
+      "name": "Martini Rosso 1L",
+      "source": "Martini",
+      "qty": 250,
+      "size": 1.0,
+      "price": 7.92,
+      "cat": "Vermouth rosso"
+    },
+    {
+      "name": "Noilly Prat Dry 75cl",
+      "source": "Martini",
+      "qty": 6,
+      "size": 0.75,
+      "price": 17.55,
+      "cat": "Vermouth altri"
+    },
+    {
+      "name": "Oxley 70cl",
+      "source": "Martini",
+      "qty": 6,
+      "size": 0.7,
+      "price": 35.0,
+      "cat": "Mezcal"
+    },
+    {
+      "name": "Patron Reposado 70cl",
+      "source": "Martini",
+      "qty": 6,
+      "size": 0.7,
+      "price": 32.18,
+      "cat": "Tequila premium"
+    },
+    {
+      "name": "Patron Silver 70cl",
+      "source": "Martini",
+      "qty": 30,
+      "size": 0.7,
+      "price": 32.46,
+      "cat": "Tequila premium"
+    },
+    {
+      "name": "Santa Teresa 1796 70cl",
+      "source": "Martini",
+      "qty": 10,
+      "size": 0.7,
+      "price": 46.11,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "St Germain 70cl",
+      "source": "Martini",
+      "qty": 100,
+      "size": 0.7,
+      "price": 29.25,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Gordon's London Dry 1L",
+      "source": "Bernabei",
+      "qty": 278,
+      "size": 1.0,
+      "price": 11.11,
+      "cat": "Gin base"
+    },
+    {
+      "name": "Hendricks 70cl",
+      "source": "Bernabei",
+      "qty": 212,
+      "size": 0.7,
+      "price": 26.5,
+      "cat": "Gin premium"
+    },
+    {
+      "name": "Grey Goose 70cl",
+      "source": "Bernabei",
+      "qty": 8,
+      "size": 0.7,
+      "price": 33.9,
+      "cat": "Vodka premium"
+    },
+    {
+      "name": "1800 Anejo 70cl",
+      "source": "Bernabei",
+      "qty": 4,
+      "size": 0.7,
+      "price": 30.33,
+      "cat": "Tequila premium"
+    },
+    {
+      "name": "Diplomatico 70cl",
+      "source": "Bernabei",
+      "qty": 13,
+      "size": 0.7,
+      "price": 26.9,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "Bushmills Black Bush 70cl",
+      "source": "Bernabei",
+      "qty": 15,
+      "size": 0.7,
+      "price": 30.07,
+      "cat": "Whisky premium"
+    },
+    {
+      "name": "Aperol 1L",
+      "source": "Bernabei",
+      "qty": 637,
+      "size": 1.0,
+      "price": 14.93,
+      "cat": "Bitter chiaro"
+    },
+    {
+      "name": "Campari 1L",
+      "source": "Bernabei",
+      "qty": 10,
+      "size": 1.0,
+      "price": 15.18,
+      "cat": "Bitter scuro"
+    },
+    {
+      "name": "Disaronno Amaretto 1L",
+      "source": "Bernabei",
+      "qty": 17,
+      "size": 1.0,
+      "price": 18.91,
+      "cat": "Amari e liquori"
+    }
+  ],
+  "s2": [
+    {
+      "name": "Gordon's London Dry 1L",
+      "source": "Bernabei",
+      "qty": 1363,
+      "size": 1.0,
+      "price": 11.11,
+      "cat": "Gin base"
+    },
+    {
+      "name": "Hendricks 70cl",
+      "source": "Bernabei",
+      "qty": 407,
+      "size": 0.7,
+      "price": 26.5,
+      "cat": "Gin premium"
+    },
+    {
+      "name": "Grey Goose 70cl",
+      "source": "Bernabei",
+      "qty": 64,
+      "size": 0.7,
+      "price": 33.9,
+      "cat": "Vodka premium"
+    },
+    {
+      "name": "Espolon Blanco 70cl",
+      "source": "Bernabei",
+      "qty": 587,
+      "size": 0.7,
+      "price": 19.85,
+      "cat": "Tequila base"
+    },
+    {
+      "name": "1800 Anejo 70cl",
+      "source": "Bernabei",
+      "qty": 40,
+      "size": 0.7,
+      "price": 30.33,
+      "cat": "Tequila premium"
+    },
+    {
+      "name": "Montelobos 70cl",
+      "source": "Bernabei",
+      "qty": 68,
+      "size": 0.7,
+      "price": 38.75,
+      "cat": "Mezcal"
+    },
+    {
+      "name": "Diplomatico 70cl",
+      "source": "Bernabei",
+      "qty": 29,
+      "size": 0.7,
+      "price": 26.9,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "Bushmills Black Bush 70cl",
+      "source": "Bernabei",
+      "qty": 21,
+      "size": 0.7,
+      "price": 30.07,
+      "cat": "Whisky premium"
+    },
+    {
+      "name": "Aperol 1L",
+      "source": "Bernabei",
+      "qty": 637,
+      "size": 1.0,
+      "price": 14.93,
+      "cat": "Bitter chiaro"
+    },
+    {
+      "name": "Havana Club 3y 1L",
+      "source": "Bernabei",
+      "qty": 380,
+      "size": 1.0,
+      "price": 16.32,
+      "cat": "Rum base"
+    },
+    {
+      "name": "Wild Turkey 101 70cl",
+      "source": "Bernabei",
+      "qty": 300,
+      "size": 0.7,
+      "price": 25.9,
+      "cat": "Whisky base"
+    },
+    {
+      "name": "Campari 1L",
+      "source": "Bernabei",
+      "qty": 510,
+      "size": 1.0,
+      "price": 15.18,
+      "cat": "Bitter scuro"
+    },
+    {
+      "name": "Disaronno Amaretto 1L",
+      "source": "Bernabei",
+      "qty": 249,
+      "size": 1.0,
+      "price": 18.91,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Carpano Rosso 1L",
+      "source": "Bernabei",
+      "qty": 270,
+      "size": 1.0,
+      "price": 10.7,
+      "cat": "Vermouth rosso"
+    },
+    {
+      "name": "Smirnoff 1L",
+      "source": "Bernabei",
+      "qty": 371,
+      "size": 1.0,
+      "price": 12.05,
+      "cat": "Vodka base"
+    },
+    {
+      "name": "Carpano Dry 1L",
+      "source": "Bernabei",
+      "qty": 25,
+      "size": 1.0,
+      "price": 14.37,
+      "cat": "Vermouth altri"
+    }
+  ],
+  "s3": [
+    {
+      "name": "Tanqueray London Dry 1L",
+      "source": "Diageo",
+      "qty": 1250,
+      "size": 1,
+      "price": 18.77,
+      "cat": "Gin base"
+    },
+    {
+      "name": "Tanqueray No Alcol 70cl",
+      "source": "Diageo",
+      "qty": 90,
+      "size": 0.7,
+      "price": 13.49,
+      "cat": "Gin base"
+    },
+    {
+      "name": "Tanqueray No.TEN 70cl",
+      "source": "Diageo",
+      "qty": 200,
+      "size": 0.7,
+      "price": 27.15,
+      "cat": "Gin premium"
+    },
+    {
+      "name": "Tanqueray No.TEN 1.75L",
+      "source": "Diageo",
+      "qty": 1,
+      "size": 1.75,
+      "price": 60,
+      "cat": "Gin premium"
+    },
+    {
+      "name": "Ciroc 70cl",
+      "source": "Diageo",
+      "qty": 36,
+      "size": 0.7,
+      "price": 40.7,
+      "cat": "Vodka premium"
+    },
+    {
+      "name": "Ciroc 1.75L",
+      "source": "Diageo",
+      "qty": 1,
+      "size": 1.75,
+      "price": 75,
+      "cat": "Vodka premium"
+    },
+    {
+      "name": "Casamigos Blanco 70cl",
+      "source": "Diageo",
+      "qty": 170,
+      "size": 0.7,
+      "price": 35.78,
+      "cat": "Tequila base"
+    },
+    {
+      "name": "Casamigos Reposado 70cl",
+      "source": "Diageo",
+      "qty": 6,
+      "size": 0.7,
+      "price": 40.51,
+      "cat": "Tequila premium"
+    },
+    {
+      "name": "Casamigos Anejo 70cl",
+      "source": "Diageo",
+      "qty": 15,
+      "size": 0.7,
+      "price": 42.5,
+      "cat": "Tequila premium"
+    },
+    {
+      "name": "Casamigos Mezcal Joven 70cl",
+      "source": "Diageo",
+      "qty": 50,
+      "size": 0.7,
+      "price": 50.1,
+      "cat": "Mezcal"
+    },
+    {
+      "name": "Don Julio Blanco 70cl",
+      "source": "Diageo",
+      "qty": 3,
+      "size": 0.7,
+      "price": 50,
+      "cat": "Tequila premium"
+    },
+    {
+      "name": "Don Julio Reposado 70cl",
+      "source": "Diageo",
+      "qty": 3,
+      "size": 0.7,
+      "price": 55,
+      "cat": "Tequila premium"
+    },
+    {
+      "name": "Don Julio Anejo 70cl",
+      "source": "Diageo",
+      "qty": 3,
+      "size": 0.7,
+      "price": 60,
+      "cat": "Tequila premium"
+    },
+    {
+      "name": "Don Julio 1942 70cl",
+      "source": "Diageo",
+      "qty": 10,
+      "size": 0.7,
+      "price": 178.1,
+      "cat": "Tequila premium"
+    },
+    {
+      "name": "Zacapa Solera Gran Reserva 70cl",
+      "source": "Diageo",
+      "qty": 12,
+      "size": 0.7,
+      "price": 43.91,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "Lagavulin 16y 70cl",
+      "source": "Diageo",
+      "qty": 3,
+      "size": 0.7,
+      "price": 90,
+      "cat": "Whisky premium"
+    },
+    {
+      "name": "Oban 70cl",
+      "source": "Diageo",
+      "qty": 6,
+      "size": 0.7,
+      "price": 75,
+      "cat": "Whisky premium"
+    },
+    {
+      "name": "Talisker 70cl",
+      "source": "Diageo",
+      "qty": 6,
+      "size": 0.7,
+      "price": 65,
+      "cat": "Whisky premium"
+    },
+    {
+      "name": "Caol Ila 12y 70cl",
+      "source": "Diageo",
+      "qty": 6,
+      "size": 0.7,
+      "price": 40.16,
+      "cat": "Whisky premium"
+    },
+    {
+      "name": "Venturo Aperitivo 70cl",
+      "source": "Diageo",
+      "qty": 24,
+      "size": 0.7,
+      "price": 20.23,
+      "cat": "Bitter chiaro"
+    },
+    {
+      "name": "Pampero Blanco 1L",
+      "source": "Montenegro",
+      "qty": 380,
+      "size": 1,
+      "price": 12.69,
+      "cat": "Rum base"
+    },
+    {
+      "name": "1800 Silver 70cl",
+      "source": "Montenegro",
+      "qty": 215,
+      "size": 0.7,
+      "price": 20.24,
+      "cat": "Tequila base"
+    },
+    {
+      "name": "Dobel Diamante 70cl",
+      "source": "Montenegro",
+      "qty": 145,
+      "size": 0.7,
+      "price": 33.97,
+      "cat": "Tequila base"
+    },
+    {
+      "name": "Bulleit Bourbon 70cl",
+      "source": "Montenegro",
+      "qty": 300,
+      "size": 0.7,
+      "price": 14.81,
+      "cat": "Whisky base"
+    },
+    {
+      "name": "400 Conejos 70cl",
+      "source": "Montenegro",
+      "qty": 18,
+      "size": 0.7,
+      "price": 18.92,
+      "cat": "Mezcal"
+    },
+    {
+      "name": "Sopper Premium 70cl",
+      "source": "Montenegro",
+      "qty": 72,
+      "size": 0.7,
+      "price": 16.73,
+      "cat": "Gin base"
+    },
+    {
+      "name": "The Botanist 70cl",
+      "source": "Montenegro",
+      "qty": 144,
+      "size": 0.7,
+      "price": 29.13,
+      "cat": "Gin premium"
+    },
+    {
+      "name": "Beluga Noble 70cl",
+      "source": "Montenegro",
+      "qty": 26,
+      "size": 0.7,
+      "price": 35.85,
+      "cat": "Vodka premium"
+    },
+    {
+      "name": "Select 1L",
+      "source": "Montenegro",
+      "qty": 150,
+      "size": 1,
+      "price": 13.94,
+      "cat": "Bitter scuro"
+    },
+    {
+      "name": "Jagermeister 1L",
+      "source": "Montenegro",
+      "qty": 60,
+      "size": 1,
+      "price": 15.74,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Montenegro 1L",
+      "source": "Montenegro",
+      "qty": 60,
+      "size": 1,
+      "price": 17.81,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Cointreau 1L",
+      "source": "Montenegro",
+      "qty": 18,
+      "size": 1,
+      "price": 21.6,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Limoncello Benvenuti 1L",
+      "source": "Montenegro",
+      "qty": 50,
+      "size": 1,
+      "price": 9.34,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Rosso Antico 75cl",
+      "source": "Montenegro",
+      "qty": 80,
+      "size": 0.75,
+      "price": 10.25,
+      "cat": "Vermouth rosso"
+    },
+    {
+      "name": "Hendricks 70cl",
+      "source": "Partesa",
+      "qty": 20,
+      "size": 0.7,
+      "price": 26.58,
+      "cat": "Gin premium"
+    },
+    {
+      "name": "Gin Mare 70cl",
+      "source": "Partesa",
+      "qty": 20,
+      "size": 0.7,
+      "price": 30.88,
+      "cat": "Gin premium"
+    },
+    {
+      "name": "Malfy Originale 70cl",
+      "source": "Partesa",
+      "qty": 20,
+      "size": 0.7,
+      "price": 26.94,
+      "cat": "Gin premium"
+    },
+    {
+      "name": "Smirnoff 1L",
+      "source": "Partesa",
+      "qty": 371,
+      "size": 1,
+      "price": 12.52,
+      "cat": "Vodka base"
+    },
+    {
+      "name": "Diplomatico Reserva Exclusiva 70cl",
+      "source": "Partesa",
+      "qty": 4,
+      "size": 0.7,
+      "price": 26.9,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "Don Papa Baroko 70cl",
+      "source": "Partesa",
+      "qty": 2,
+      "size": 0.7,
+      "price": 31,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "Bumbu The Original 70cl",
+      "source": "Partesa",
+      "qty": 2,
+      "size": 0.7,
+      "price": 36.43,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "Kraken Spiced 70cl",
+      "source": "Partesa",
+      "qty": 5,
+      "size": 0.7,
+      "price": 18.95,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "Santa Teresa 1796 70cl",
+      "source": "Partesa",
+      "qty": 2,
+      "size": 0.7,
+      "price": 46.11,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "Matusalem Solera 7y 70cl",
+      "source": "Partesa",
+      "qty": 2,
+      "size": 0.7,
+      "price": 21.05,
+      "cat": "Rum premium"
+    },
+    {
+      "name": "Cuervo Plata Silver 1L",
+      "source": "Partesa",
+      "qty": 40,
+      "size": 1,
+      "price": 23.75,
+      "cat": "Tequila base"
+    },
+    {
+      "name": "Aperol 1L",
+      "source": "Partesa",
+      "qty": 620,
+      "size": 1,
+      "price": 10.95,
+      "cat": "Bitter chiaro"
+    },
+    {
+      "name": "Campari 1L",
+      "source": "Partesa",
+      "qty": 360,
+      "size": 1,
+      "price": 14.82,
+      "cat": "Bitter scuro"
+    },
+    {
+      "name": "Carpano Rosso 1L",
+      "source": "Partesa",
+      "qty": 210,
+      "size": 1,
+      "price": 10.7,
+      "cat": "Vermouth rosso"
+    },
+    {
+      "name": "Carpano Dry 1L",
+      "source": "Partesa",
+      "qty": 10,
+      "size": 1,
+      "price": 14.37,
+      "cat": "Vermouth altri"
+    },
+    {
+      "name": "Punt e Mes 1L",
+      "source": "Partesa",
+      "qty": 10,
+      "size": 1,
+      "price": 11.23,
+      "cat": "Vermouth altri"
+    },
+    {
+      "name": "Noilly Prat Dry 75cl",
+      "source": "Partesa",
+      "qty": 7,
+      "size": 0.75,
+      "price": 17.55,
+      "cat": "Vermouth altri"
+    },
+    {
+      "name": "Disaronno Amaretto 1L",
+      "source": "Partesa",
+      "qty": 10,
+      "size": 1,
+      "price": 18.91,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Baileys Original 1L",
+      "source": "Partesa",
+      "qty": 3,
+      "size": 1,
+      "price": 18.29,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Branca Fernet 1L",
+      "source": "Partesa",
+      "qty": 3,
+      "size": 1,
+      "price": 18.5,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Amaro del Capo 1L",
+      "source": "Partesa",
+      "qty": 10,
+      "size": 1,
+      "price": 17.66,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Jefferson Amaro Importante 70cl",
+      "source": "Partesa",
+      "qty": 20,
+      "size": 0.7,
+      "price": 28.07,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Borghetti Caffe Sport 1L",
+      "source": "Partesa",
+      "qty": 2,
+      "size": 1,
+      "price": 19.76,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Amaro Montenegro 70cl",
+      "source": "Partesa",
+      "qty": 20,
+      "size": 0.7,
+      "price": 18.74,
+      "cat": "Amari e liquori"
+    },
+    {
+      "name": "Molinari Sambuca 1L",
+      "source": "Partesa",
+      "qty": 5,
+      "size": 1,
+      "price": 22.85,
+      "cat": "Amari e liquori"
+    }
+  ],
+  "s1c": {
+    "lordo_spirit": 104958.6,
+    "litri_spirit": 4967.6,
+    "lordo_total": 158723.6,
+    "contrib_industries": 33664.0,
+    "fa": 11110.652000000002,
+    "total_contrib": 44774.652,
+    "netto": 113948.948
+  },
+  "s2c": {
+    "lordo_spirit": 88660.95,
+    "litri_spirit": 4866.2,
+    "lordo_total": 142425.95,
+    "contrib_industries": 0,
+    "fa": 9969.816500000003,
+    "total_contrib": 9969.816500000003,
+    "netto": 132456.1335
+  },
+  "s3c": {
+    "lordo_spirit": 100879.09,
+    "litri_spirit": 4866.749999999999,
+    "lordo_total": 154644.09,
+    "contrib_industries": 41052,
+    "fa": 15464.409,
+    "total_contrib": 56516.409,
+    "netto": 98127.681
+  },
+  "s1_contrib": {
+    "Martini": 13162.0,
+    "Montenegro": 14402,
+    "Peroni": 6100,
+    "FA_pct": 0.07
+  },
+  "s2_contrib": {
+    "FA_pct": 0.07
+  },
+  "s3_contrib": {
+    "Diageo": 18000,
+    "Montenegro": 13052,
+    "Heineken": 10000,
+    "FA_pct": 0.1
+  },
+  "cat_order": [
+    "Gin base",
+    "Gin premium",
+    "Vodka base",
+    "Vodka premium",
+    "Rum base",
+    "Rum premium",
+    "Tequila base",
+    "Tequila premium",
+    "Whisky base",
+    "Whisky premium",
+    "Mezcal",
+    "Bitter chiaro",
+    "Bitter scuro",
+    "Vermouth rosso",
+    "Vermouth altri",
+    "Amari e liquori"
+  ],
+  "budgets": {
+    "Gin base": 1363.4,
+    "Gin premium": 284.55,
+    "Vodka premium": 45.15,
+    "Tequila base": 411.0,
+    "Tequila premium": 28.0,
+    "Mezcal": 47.6,
+    "Rum premium": 20.299999999999997,
+    "Whisky premium": 14.699999999999998,
+    "Bitter chiaro": 636.8,
+    "Rum base": 380,
+    "Whisky base": 210.0,
+    "Bitter scuro": 510,
+    "Amari e liquori": 249.0,
+    "Vermouth rosso": 270.0,
+    "Vodka base": 371,
+    "Vermouth altri": 25.25
+  },
+  "ns_lordo": 53765,
+  "diageo_offer": {
+    "Tanqueray London Dry 1L": 1750,
+    "Tanqueray No Alcol 70cl": 90,
+    "Tanqueray No.TEN 70cl": 400,
+    "Tanqueray No.TEN 1.75L": 1,
+    "Ketel One 1L": 650,
+    "Ciroc 70cl": 36,
+    "Ciroc 1.75L": 3,
+    "Casamigos Blanco 70cl": 220,
+    "Casamigos Reposado 70cl": 20,
+    "Casamigos Anejo 70cl": 20,
+    "Casamigos Mezcal Joven 70cl": 50,
+    "Don Julio Blanco 70cl": 12,
+    "Don Julio Reposado 70cl": 12,
+    "Don Julio Anejo 70cl": 12,
+    "Don Julio 1942 70cl": 48,
+    "Zacapa Solera Gran Reserva 70cl": 12,
+    "Lagavulin 16y 70cl": 3,
+    "Oban 70cl": 6,
+    "Talisker 70cl": 6,
+    "Caol Ila 12y 70cl": 6,
+    "Venturo Aperitivo 70cl": 24
+  },
+  "mart_offer": [
+    {
+      "name": "42 Below 70cl",
+      "size": 0.7,
+      "price": 20.67,
+      "eu_per_bt": 2.5,
+      "target_bt": 30,
+      "target_l": 21.0,
+      "eu_target": 75.0,
+      "prop_bt": 30,
+      "prop_l": 21.0,
+      "eu_prop": 75.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "42 Below 1L",
+      "size": 1.0,
+      "price": 20.02,
+      "eu_per_bt": 2.0,
+      "target_bt": 350,
+      "target_l": 350.0,
+      "eu_target": 700.0,
+      "prop_bt": 350,
+      "prop_l": 350.0,
+      "eu_prop": 620.0,
+      "delta_bt": -40
+    },
+    {
+      "name": "Angel's Envy Bourbon 70cl",
+      "size": 0.7,
+      "price": 50.0,
+      "eu_per_bt": 1.0,
+      "target_bt": 6,
+      "target_l": 4.199999999999999,
+      "eu_target": 6.0,
+      "prop_bt": 6,
+      "prop_l": 4.199999999999999,
+      "eu_prop": 6.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Bacardi Gold 1L",
+      "size": 1.0,
+      "price": 17.53,
+      "eu_per_bt": 1.0,
+      "target_bt": 200,
+      "target_l": 200.0,
+      "eu_target": 200.0,
+      "prop_bt": 145,
+      "prop_l": 145.0,
+      "eu_prop": 100.0,
+      "delta_bt": -100
+    },
+    {
+      "name": "Bacardi Superior 1L",
+      "size": 1.0,
+      "price": 16.12,
+      "eu_per_bt": 1.0,
+      "target_bt": 100,
+      "target_l": 100.0,
+      "eu_target": 100.0,
+      "prop_bt": 100,
+      "prop_l": 100.0,
+      "eu_prop": 90.0,
+      "delta_bt": -10
+    },
+    {
+      "name": "Bombay Sapphire 70cl",
+      "size": 0.7,
+      "price": 22.58,
+      "eu_per_bt": 2.0,
+      "target_bt": 50,
+      "target_l": 35.0,
+      "eu_target": 100.0,
+      "prop_bt": 50,
+      "prop_l": 35.0,
+      "eu_prop": 100.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Bombay Sapphire 1L",
+      "size": 1.0,
+      "price": 19.99,
+      "eu_per_bt": 2.5,
+      "target_bt": 1000,
+      "target_l": 1000.0,
+      "eu_target": 2500.0,
+      "prop_bt": 1000,
+      "prop_l": 1000.0,
+      "eu_prop": 2500.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Bombay Sapphire Premier Cru 70cl",
+      "size": 0.7,
+      "price": 30.0,
+      "eu_per_bt": 4.0,
+      "target_bt": 50,
+      "target_l": 35.0,
+      "eu_target": 200.0,
+      "prop_bt": 50,
+      "prop_l": 35.0,
+      "eu_prop": 200.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Cazadores 70cl",
+      "size": 0.7,
+      "price": 26.1,
+      "eu_per_bt": 0.5,
+      "target_bt": 300,
+      "target_l": 210.0,
+      "eu_target": 150.0,
+      "prop_bt": 300,
+      "prop_l": 210.0,
+      "eu_prop": 150.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Dewar's White Label 70cl",
+      "size": 0.7,
+      "price": 19.0,
+      "eu_per_bt": 1.0,
+      "target_bt": 100,
+      "target_l": 70.0,
+      "eu_target": 100.0,
+      "prop_bt": 0,
+      "prop_l": 0.0,
+      "eu_prop": 100.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Grey Goose 70cl",
+      "size": 0.7,
+      "price": 33.9,
+      "eu_per_bt": 4.0,
+      "target_bt": 30,
+      "target_l": 21.0,
+      "eu_target": 120.0,
+      "prop_bt": 30,
+      "prop_l": 21.0,
+      "eu_prop": 120.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Leblon Cachaca 70cl",
+      "size": 0.7,
+      "price": 25.0,
+      "eu_per_bt": 1.0,
+      "target_bt": 6,
+      "target_l": 4.199999999999999,
+      "eu_target": 6.0,
+      "prop_bt": 6,
+      "prop_l": 4.199999999999999,
+      "eu_prop": 6.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Martini Bianco 1L",
+      "size": 1.0,
+      "price": 7.92,
+      "eu_per_bt": 1.0,
+      "target_bt": 20,
+      "target_l": 20.0,
+      "eu_target": 20.0,
+      "prop_bt": 20,
+      "prop_l": 20.0,
+      "eu_prop": 20.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Martini NA Floreale 75cl",
+      "size": 0.75,
+      "price": 10.0,
+      "eu_per_bt": 0.0,
+      "target_bt": 6,
+      "target_l": 4.5,
+      "eu_target": 0.0,
+      "prop_bt": 6,
+      "prop_l": 4.5,
+      "eu_prop": 0.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Martini NA Vibrante 75cl",
+      "size": 0.75,
+      "price": 10.0,
+      "eu_per_bt": 0.0,
+      "target_bt": 6,
+      "target_l": 4.5,
+      "eu_target": 0.0,
+      "prop_bt": 6,
+      "prop_l": 4.5,
+      "eu_prop": 0.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Mart Riserva Speciale Bitter 70cl",
+      "size": 0.7,
+      "price": 11.5,
+      "eu_per_bt": 2.5,
+      "target_bt": 500,
+      "target_l": 350.0,
+      "eu_target": 1250.0,
+      "prop_bt": 500,
+      "prop_l": 350.0,
+      "eu_prop": 1250.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Martini Rosso 1L",
+      "size": 1.0,
+      "price": 7.92,
+      "eu_per_bt": 1.0,
+      "target_bt": 300,
+      "target_l": 300.0,
+      "eu_target": 300.0,
+      "prop_bt": 250,
+      "prop_l": 250.0,
+      "eu_prop": 250.0,
+      "delta_bt": -50
+    },
+    {
+      "name": "Noilly Prat Dry 75cl",
+      "size": 0.75,
+      "price": 17.55,
+      "eu_per_bt": 1.0,
+      "target_bt": 6,
+      "target_l": 4.5,
+      "eu_target": 6.0,
+      "prop_bt": 6,
+      "prop_l": 4.5,
+      "eu_prop": 6.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Oxley 70cl",
+      "size": 0.7,
+      "price": 35.0,
+      "eu_per_bt": 1.0,
+      "target_bt": 6,
+      "target_l": 4.199999999999999,
+      "eu_target": 6.0,
+      "prop_bt": 6,
+      "prop_l": 4.199999999999999,
+      "eu_prop": 6.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Patron Reposado 70cl",
+      "size": 0.7,
+      "price": 32.18,
+      "eu_per_bt": 3.0,
+      "target_bt": 6,
+      "target_l": 4.199999999999999,
+      "eu_target": 18.0,
+      "prop_bt": 6,
+      "prop_l": 4.199999999999999,
+      "eu_prop": 18.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Patron Silver 70cl",
+      "size": 0.7,
+      "price": 32.46,
+      "eu_per_bt": 3.0,
+      "target_bt": 30,
+      "target_l": 21.0,
+      "eu_target": 90.0,
+      "prop_bt": 30,
+      "prop_l": 21.0,
+      "eu_prop": 90.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "Santa Teresa 1796 70cl",
+      "size": 0.7,
+      "price": 46.11,
+      "eu_per_bt": 2.0,
+      "target_bt": 10,
+      "target_l": 7.0,
+      "eu_target": 20.0,
+      "prop_bt": 10,
+      "prop_l": 7.0,
+      "eu_prop": 20.0,
+      "delta_bt": 0
+    },
+    {
+      "name": "St Germain 70cl",
+      "size": 0.7,
+      "price": 29.25,
+      "eu_per_bt": 4.0,
+      "target_bt": 100,
+      "target_l": 70.0,
+      "eu_target": 400.0,
+      "prop_bt": 100,
+      "prop_l": 70.0,
+      "eu_prop": 400.0,
+      "delta_bt": 0
+    }
+  ],
+  "mart_target_total": 13367.0,
+  "mart_prop_total": 13162.0,
+  "mont_offer": {
+    "Maysta Vodka 1L": {
+      "L": 180,
+      "price": 13.27,
+      "size": 1.0,
+      "type": "base"
+    },
+    "Pampero Blanco 1L": {
+      "L": 200,
+      "price": 12.69,
+      "size": 1.0,
+      "type": "base"
+    },
+    "Sopper Premium 70cl": {
+      "L": 50,
+      "price": 16.73,
+      "size": 0.7,
+      "type": "base"
+    },
+    "400 Conejos 70cl": {
+      "L": 12,
+      "price": 18.92,
+      "size": 0.7,
+      "type": "base"
+    },
+    "Beluga Noble 70cl": {
+      "L": 18,
+      "price": 35.85,
+      "size": 0.7,
+      "type": "base"
+    },
+    "Select 1L": {
+      "L": 150,
+      "price": 13.94,
+      "size": 1.0,
+      "type": "base"
+    },
+    "Jagermeister 1L": {
+      "L": 60,
+      "price": 15.74,
+      "size": 1.0,
+      "type": "base"
+    },
+    "Montenegro 1L": {
+      "L": 60,
+      "price": 17.81,
+      "size": 1.0,
+      "type": "base"
+    },
+    "Cointreau 1L": {
+      "L": 18,
+      "price": 21.6,
+      "size": 1.0,
+      "type": "base"
+    },
+    "Limoncello Benvenuti 1L": {
+      "L": 24,
+      "price": 9.34,
+      "size": 1.0,
+      "type": "base"
+    },
+    "Rosso Antico 75cl": {
+      "L": 60,
+      "price": 10.25,
+      "size": 0.75,
+      "type": "base"
+    },
+    "The Botanist 70cl": {
+      "L": 100,
+      "price": 29.13,
+      "size": 0.7,
+      "type": "extra",
+      "extra_eu": 1500
+    },
+    "1800 Silver 70cl": {
+      "L": 150,
+      "price": 20.24,
+      "size": 0.7,
+      "type": "extra",
+      "extra_eu": 1200
+    },
+    "Dobel Diamante 70cl": {
+      "L": 100,
+      "price": 33.97,
+      "size": 0.7,
+      "type": "extra",
+      "extra_eu": 5002
+    }
+  },
+  "mont_target_total": 13052,
+  "mont_prop_total_s1": 14402,
+  "mont_prop_total_s3": 13052
+};
+</script>
+<script>
+function fmt(n) { return Math.round(n).toLocaleString('it-IT'); }
+function fmt1(n) { return n.toLocaleString('it-IT', {minimumFractionDigits: 1, maximumFractionDigits: 1}); }
+function fmt2(n) { return n.toLocaleString('it-IT', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function eu(n) { return '€ ' + fmt(n); }
+
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ============ OVERVIEW ============
+function renderOverview() {
+  const s1c = DATA.s1c, s2c = DATA.s2c, s3c = DATA.s3c;
+  const sc1 = DATA.s1_contrib, sc2 = DATA.s2_contrib, sc3 = DATA.s3_contrib;
+  
+  const html = `
+    <h2 style="margin-top:0">Riepilogo confronto</h2>
+    <div class="subtitle" style="margin-bottom:16px">Stessi totali per categoria nei 3 scenari (eccetto Tequila base, Vermouth rosso e Vermouth altri in S1, dove i target Martini sforano leggermente). Non-spirit fissati a € ${fmt(DATA.ns_lordo)}.</div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Voce</th>
+          <th class="num">S1 Bernabei + Martini</th>
+          <th class="num">S2 Solo Bernabei</th>
+          <th class="num">S3 Partesa + Diageo ⭐</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Litri spirit</td>
+          <td class="num">${fmt1(s1c.litri_spirit)} L</td>
+          <td class="num">${fmt1(s2c.litri_spirit)} L</td>
+          <td class="num">${fmt1(s3c.litri_spirit)} L</td>
+        </tr>
+        <tr>
+          <td>Lordo spirit</td>
+          <td class="num">${eu(s1c.lordo_spirit)}</td>
+          <td class="num">${eu(s2c.lordo_spirit)}</td>
+          <td class="num">${eu(s3c.lordo_spirit)}</td>
+        </tr>
+        <tr>
+          <td>Lordo non-spirit</td>
+          <td class="num">${eu(DATA.ns_lordo)}</td>
+          <td class="num">${eu(DATA.ns_lordo)}</td>
+          <td class="num">${eu(DATA.ns_lordo)}</td>
+        </tr>
+        <tr class="subtotals">
+          <td>LORDO TOTALE</td>
+          <td class="num">${eu(s1c.lordo_total)}</td>
+          <td class="num">${eu(s2c.lordo_total)}</td>
+          <td class="num">${eu(s3c.lordo_total)}</td>
+        </tr>
+        <tr><td colspan="4" style="background:#F8F8FB;font-size:10px;text-transform:uppercase;color:#666;letter-spacing:0.3px;font-weight:600;padding:6px 12px">Contributi industria</td></tr>
+        <tr>
+          <td>Diageo</td>
+          <td class="num muted">—</td>
+          <td class="num muted">—</td>
+          <td class="num">${eu(sc3.Diageo || 0)}</td>
+        </tr>
+        <tr>
+          <td>Martini</td>
+          <td class="num">${eu(sc1.Martini || 0)}</td>
+          <td class="num muted">—</td>
+          <td class="num muted">—</td>
+        </tr>
+        <tr>
+          <td>Montenegro</td>
+          <td class="num">${eu(sc1.Montenegro || 0)}</td>
+          <td class="num muted">—</td>
+          <td class="num">${eu(sc3.Montenegro || 0)}</td>
+        </tr>
+        <tr>
+          <td>Peroni</td>
+          <td class="num">${eu(sc1.Peroni || 0)}</td>
+          <td class="num muted">—</td>
+          <td class="num muted">—</td>
+        </tr>
+        <tr>
+          <td>Heineken</td>
+          <td class="num muted">—</td>
+          <td class="num muted">—</td>
+          <td class="num">${eu(sc3.Heineken || 0)}</td>
+        </tr>
+        <tr>
+          <td>Sconto fine anno (${(sc1.FA_pct*100).toFixed(0)}% / ${(sc2.FA_pct*100).toFixed(0)}% / ${(sc3.FA_pct*100).toFixed(0)}%)</td>
+          <td class="num">${eu(s1c.fa)}</td>
+          <td class="num">${eu(s2c.fa)}</td>
+          <td class="num">${eu(s3c.fa)}</td>
+        </tr>
+        <tr class="subtotals">
+          <td>TOTALE CONTRIBUTI</td>
+          <td class="num">${eu(s1c.total_contrib)}</td>
+          <td class="num">${eu(s2c.total_contrib)}</td>
+          <td class="num">${eu(s3c.total_contrib)}</td>
+        </tr>
+        <tr class="totals">
+          <td>COSTO NETTO</td>
+          <td class="num">${eu(s1c.netto)}</td>
+          <td class="num">${eu(s2c.netto)}</td>
+          <td class="num" style="color:#10B981 !important">${eu(s3c.netto)}</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <h2>Confronto delta</h2>
+    <table>
+      <thead>
+        <tr><th>Confronto</th><th class="num">Risparmio</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr style="background:#F0FDF4"><td><strong>S3 vs S1</strong></td><td class="num delta-pos">${eu(s1c.netto - s3c.netto)}</td><td>S3 batte S1 grazie al contributo Diageo + FA 10% Partesa</td></tr>
+        <tr style="background:#F0FDF4"><td><strong>S3 vs S2</strong></td><td class="num delta-pos">${eu(s2c.netto - s3c.netto)}</td><td>S3 batte S2 (no industrie) di ben oltre 30k</td></tr>
+        <tr><td><strong>S1 vs S2</strong></td><td class="num delta-pos">${eu(s2c.netto - s1c.netto)}</td><td>S1 con Martini batte S2 senza industrie</td></tr>
+      </tbody>
+    </table>
+  `;
+  document.getElementById('tab-overview').innerHTML = html;
+}
+
+// ============ SCENARIO TAB (S1/S2/S3) ============
+function renderScenario(name, data, calc, contrib) {
+  // Build target maps from offers (only for S3=Diageo, S1=Martini)
+  // Targets per product (to display in "Target offerta" column)
+  const diageoTargets = DATA.diageo_offer;
+  const martTargets = {};
+  DATA.mart_offer.forEach(it => { martTargets[it.name] = it.target_bt; });
+  const montTargets = {};
+  for (const n in DATA.mont_offer) {
+    montTargets[n] = DATA.mont_offer[n].L;  // in litri
+  }
+  
+  const grouped = {};
+  data.forEach(it => {
+    if (!grouped[it.cat]) grouped[it.cat] = [];
+    grouped[it.cat].push(it);
+  });
+  
+  // KPI bar
+  const contribItems = [];
+  for (const k of ['Diageo', 'Martini', 'Montenegro', 'Peroni', 'Heineken']) {
+    if (contrib[k]) contribItems.push(`${k}: ${eu(contrib[k])}`);
+  }
+  contribItems.push(`FA ${(contrib.FA_pct*100).toFixed(0)}%: ${eu(calc.fa)}`);
+  
+  let html = `
+    <div class="kpi-bar">
+      <div class="kpi"><h4>Litri spirit</h4><div class="val">${fmt1(calc.litri_spirit)} L</div></div>
+      <div class="kpi"><h4>Lordo totale</h4><div class="val">${eu(calc.lordo_total)}</div><div class="sub">spirit ${eu(calc.lordo_spirit)} + non-spirit ${eu(DATA.ns_lordo)}</div></div>
+      <div class="kpi orange"><h4>Totale contributi</h4><div class="val">${eu(calc.total_contrib)}</div><div class="sub">${contribItems.join(' &middot; ')}</div></div>
+      <div class="kpi green"><h4>Costo netto</h4><div class="val">${eu(calc.netto)}</div></div>
+    </div>
+  `;
+  
+  // Per category: header card + table
+  for (const cat of DATA.cat_order) {
+    if (!grouped[cat]) continue;
+    const items = grouped[cat];
+    const cl = items.reduce((s,i) => s + i.qty*i.size, 0);
+    const cc = items.reduce((s,i) => s + i.qty*i.price, 0);
+    const budget = DATA.budgets[cat];
+    const pct = budget > 0 ? (cl / budget) : 1;
+    let barColor = '#059669';
+    let valColor = '#059669';
+    if (pct < 0.95) { barColor = '#EA580C'; valColor = '#EA580C'; }
+    else if (pct > 1.05) { barColor = '#DC2626'; valColor = '#DC2626'; }
+    
+    html += `
+      <div class="cat-block">
+        <div class="cat-block-header">
+          <div class="cat-block-title">
+            <strong>${cat}</strong>
+            <div class="cat-bar"><div class="cat-bar-fill" style="width:${Math.min(pct*100, 150)}%; background:${barColor}"></div></div>
+          </div>
+          <div class="cat-block-stats">
+            <div class="stat">
+              <span class="stat-label">Allocato</span>
+              <span class="stat-val" style="color:${valColor}">${fmt1(cl)} L</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Budget</span>
+              <span class="stat-val" style="color:#999">/ ${fmt(budget)} L</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Costo cat.</span>
+              <span class="stat-val">${eu(cc)}</span>
+            </div>
+          </div>
+        </div>
+        <table class="cat-table">
+          <thead>
+            <tr>
+              <th style="width:90px">Fornitore</th>
+              <th>Referenza</th>
+              <th class="center" style="width:60px">Formato</th>
+              <th class="num" style="width:80px">€ / unità</th>
+              <th class="num" style="width:80px">Quantità</th>
+              <th class="center" style="width:120px">Target offerta</th>
+              <th class="num" style="width:80px">Litri</th>
+              <th class="num" style="width:100px">Costo</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+    
+    items.forEach(it => {
+      const sz = it.size < 1 ? Math.round(it.size*100) + 'cl' : it.size + 'L';
+      const litri = it.qty * it.size;
+      const costo = it.qty * it.price;
+      
+      // Determine target based on source
+      let targetCell = '<span style="color:#999">—</span>';
+      if (it.source === 'Diageo') {
+        const t = diageoTargets[it.name];
+        if (t !== undefined) {
+          if (t === 0) targetCell = '<span style="color:#999">—</span>';
+          else {
+            const ok = it.qty >= t;
+            const cls = ok ? 'target-met' : 'target-miss';
+            targetCell = `<span class="${cls}">${it.qty}/${t} bt</span>`;
+          }
+        }
+      } else if (it.source === 'Martini') {
+        const t = martTargets[it.name];
+        if (t !== undefined && t > 0) {
+          const ok = it.qty >= t;
+          const cls = ok ? 'target-met' : 'target-miss';
+          targetCell = `<span class="${cls}">${it.qty}/${t} bt</span>`;
+        }
+      } else if (it.source === 'Montenegro') {
+        const t = montTargets[it.name];
+        if (t !== undefined && t > 0) {
+          const ok = litri >= t;
+          const cls = ok ? 'target-met' : 'target-miss';
+          targetCell = `<span class="${cls}">${fmt1(litri)}/${t} L</span>`;
+        } else if (it.name === 'Bulleit Bourbon 70cl') {
+          targetCell = '<span style="color:#15803D;font-style:italic">richiesta nuova</span>';
+        }
+      }
+      
+      html += `<tr>
+        <td><span class="src src-${it.source}">${it.source}</span></td>
+        <td>${it.name}</td>
+        <td class="center muted">${sz}</td>
+        <td class="num">${eu(it.price)}</td>
+        <td class="num qty-cell">${it.qty}</td>
+        <td class="center">${targetCell}</td>
+        <td class="num">${fmt1(litri)} L</td>
+        <td class="num">${eu(costo)}</td>
+      </tr>`;
+    });
+    
+    html += `</tbody></table></div>`;
+  }
+  
+  return html;
+}
+
+// ============ DIAGEO TAB ============
+function renderDiageo() {
+  const offer = DATA.diageo_offer;
+  const s3 = DATA.s3;
+  const diageo_alloc = {};
+  const diageo_prices = {};
+  const diageo_sizes = {};
+  s3.forEach(it => {
+    if (it.source === 'Diageo') {
+      diageo_alloc[it.name] = it.qty;
+      diageo_prices[it.name] = it.price;
+      diageo_sizes[it.name] = it.size;
+    }
+  });
+  
+  const order = ['Tanqueray London Dry 1L','Tanqueray No Alcol 70cl','Tanqueray No.TEN 70cl',
+    'Tanqueray No.TEN 1.75L','Ketel One 1L','Ciroc 70cl','Ciroc 1.75L',
+    'Casamigos Blanco 70cl','Casamigos Reposado 70cl','Casamigos Anejo 70cl',
+    'Casamigos Mezcal Joven 70cl','Don Julio Blanco 70cl','Don Julio Reposado 70cl',
+    'Don Julio Anejo 70cl','Don Julio 1942 70cl','Zacapa Solera Gran Reserva 70cl',
+    'Lagavulin 16y 70cl','Oban 70cl','Talisker 70cl','Caol Ila 12y 70cl',
+    'Venturo Aperitivo 70cl'];
+  
+  let rows = '';
+  let tt_t_bt = 0, tt_t_l = 0, tt_p_bt = 0, tt_p_l = 0;
+  
+  const smirnoff = DATA.s3.find(it => it.name === 'Smirnoff 1L');
+  
+  order.forEach(name => {
+    const target = offer[name] || 0;
+    const size = diageo_sizes[name] || 0.7;
+    const price = diageo_prices[name] || 0;
+    const actual = diageo_alloc[name] || 0;
+    const target_l = target * size;
+    const actual_l = actual * size;
+    const delta = actual - target;
+    let cls = 'na';
+    if (target > 0) {
+      const pct = actual / target;
+      if (pct >= 1) cls = 'ok';
+      else if (pct >= 0.7) cls = 'warn';
+      else cls = 'err';
+    }
+    tt_t_bt += target; tt_t_l += target_l;
+    tt_p_bt += actual; tt_p_l += actual_l;
+    
+    const targetStr = target ? `${target} bt / ${fmt1(target_l)} L` : '—';
+    const dtCls = delta < 0 ? 'delta-neg' : (delta > 0 ? 'delta-pos' : 'delta-zero');
+    const dtStr = delta === 0 && target === 0 ? '—' : (delta === 0 ? '=' : `${delta > 0 ? '+' : ''}${delta} bt`);
+    
+    rows += `<tr class="row-${cls}">
+      <td>${name}</td>
+      <td class="num">${eu(price)}</td>
+      <td class="num">${targetStr}</td>
+      <td class="num">${actual} bt / ${fmt1(actual_l)} L</td>
+      <td class="num ${dtCls}">${dtStr}</td>
+      <td class="num">${eu(actual * price)}</td>
+    </tr>`;
+    
+    // Insert Smirnoff substitution row immediately after Ketel One 1L
+    if (name === 'Ketel One 1L' && smirnoff) {
+      rows += `<tr class="row-substitution">
+        <td><em>↳ Smirnoff 1L (sostituzione Ketel One)</em></td>
+        <td class="num">${eu(smirnoff.price)}</td>
+        <td class="num muted">non in offerta</td>
+        <td class="num">${smirnoff.qty} bt / ${fmt1(smirnoff.qty)} L</td>
+        <td class="num delta-pos">+${smirnoff.qty} bt</td>
+        <td class="num">${eu(smirnoff.qty * smirnoff.price)}</td>
+      </tr>`;
+      tt_p_bt += smirnoff.qty;
+      tt_p_l += smirnoff.qty;
+    }
+  });
+  
+  // (Smirnoff handled inline after Ketel One in main loop)
+  
+  rows += `<tr class="totals">
+    <td>TOTALE</td>
+    <td></td>
+    <td class="num">${tt_t_bt} bt / ${fmt1(tt_t_l)} L</td>
+    <td class="num">${tt_p_bt} bt / ${fmt1(tt_p_l)} L</td>
+    <td class="num" style="color:${tt_p_bt < tt_t_bt ? '#FCA5A5' : '#10B981'} !important">${tt_p_bt - tt_t_bt > 0 ? '+' : ''}${tt_p_bt - tt_t_bt} bt</td>
+    <td></td>
+  </tr>`;
+  
+  const cov_pct = (tt_p_l / tt_t_l * 100).toFixed(0);
+  
+  return `
+    <div class="kpi-bar">
+      <div class="kpi"><h4>Bottiglie offerta</h4><div class="val">${fmt(tt_t_bt)}</div><div class="sub">${fmt1(tt_t_l)} L su 21 referenze</div></div>
+      <div class="kpi orange"><h4>Bottiglie proposta</h4><div class="val">${fmt(tt_p_bt)}</div><div class="sub">${fmt1(tt_p_l)} L (incluso Smirnoff)</div></div>
+      <div class="kpi red"><h4>Delta vs offerta</h4><div class="val">${tt_p_bt - tt_t_bt > 0 ? '+' : ''}${fmt(tt_p_bt - tt_t_bt)} bt</div><div class="sub">${fmt1(tt_p_l - tt_t_l)} L · copertura ${cov_pct}%</div></div>
+      <div class="kpi green"><h4>Contributo Diageo</h4><div class="val">€ 18.000</div><div class="sub">erogato su sell-out dichiarato Partesa</div></div>
+    </div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Referenza</th>
+          <th class="num">€ / bt</th>
+          <th class="num">Offerta Diageo</th>
+          <th class="num">Proposta Nimbus</th>
+          <th class="num">Delta</th>
+          <th class="num">Costo proposta</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+    
+    <div class="note"><strong>Logica:</strong> Le riduzioni principali sono su Tanqueray London Dry 1L (-500 bt) e Tanqueray Ten (-200 bt) per allinearsi al fabbisogno reale, e su Don Julio 1942 (-38 bt) per il prezzo non sostenibile (€178/bt). Sostituzione strategica: Ketel One 1L (€23,88) con Smirnoff 1L (€12,52) — anch'esso brand Diageo — per mantenere il volume vodka categoria al budget.</div>
+  `;
+}
+
+// ============ MARTINI TAB ============
+function renderMartini() {
+  const items = DATA.mart_offer;
+  let rows = '';
+  let tt_t_bt = 0, tt_t_l = 0, tt_p_bt = 0, tt_p_l = 0, tt_t_eu = 0, tt_p_eu = 0;
+  
+  items.forEach(it => {
+    const target_eu = it.target_bt * it.eu_per_bt;
+    const prop_eu = it.prop_bt * it.eu_per_bt;
+    let cls = 'ok';
+    if (it.prop_bt < it.target_bt * 0.7) cls = 'err';
+    else if (it.prop_bt < it.target_bt) cls = 'warn';
+    
+    const delta_bt = it.prop_bt - it.target_bt;
+    const dtCls = delta_bt < 0 ? 'delta-neg' : (delta_bt > 0 ? 'delta-pos' : 'delta-zero');
+    const dtStr = delta_bt === 0 ? '=' : `${delta_bt > 0 ? '+' : ''}${delta_bt} bt`;
+    
+    tt_t_bt += it.target_bt; tt_t_l += it.target_bt * it.size;
+    tt_p_bt += it.prop_bt; tt_p_l += it.prop_bt * it.size;
+    tt_t_eu += target_eu; tt_p_eu += prop_eu;
+    
+    rows += `<tr class="row-${cls}">
+      <td>${it.name}</td>
+      <td class="num">${eu(it.price)}</td>
+      <td class="num">${eu(it.eu_per_bt)}</td>
+      <td class="num">${it.target_bt} bt / ${fmt1(it.target_bt * it.size)} L</td>
+      <td class="num">${it.prop_bt} bt / ${fmt1(it.prop_bt * it.size)} L</td>
+      <td class="num ${dtCls}">${dtStr}</td>
+      <td class="num">${eu(target_eu)}</td>
+      <td class="num">${eu(prop_eu)}</td>
+    </tr>`;
+  });
+  
+  rows += `<tr class="totals">
+    <td>TOTALE COMMERCIALE</td>
+    <td></td>
+    <td></td>
+    <td class="num">${tt_t_bt} bt / ${fmt1(tt_t_l)} L</td>
+    <td class="num">${tt_p_bt} bt / ${fmt1(tt_p_l)} L</td>
+    <td class="num" style="color:${tt_p_bt < tt_t_bt ? '#FCA5A5' : '#10B981'} !important">${tt_p_bt - tt_t_bt > 0 ? '+' : ''}${tt_p_bt - tt_t_bt}</td>
+    <td class="num">${eu(tt_t_eu)}</td>
+    <td class="num">${eu(tt_p_eu)}</td>
+  </tr>`;
+  
+  return `
+    <div class="kpi-bar">
+      <div class="kpi"><h4>Bottiglie offerta</h4><div class="val">${fmt(tt_t_bt)}</div><div class="sub">${fmt1(tt_t_l)} L</div></div>
+      <div class="kpi orange"><h4>Bottiglie proposta</h4><div class="val">${fmt(tt_p_bt)}</div><div class="sub">${fmt1(tt_p_l)} L</div></div>
+      <div class="kpi"><h4>Contributo offerta</h4><div class="val">${eu(DATA.mart_target_total)}</div><div class="sub">${eu(tt_t_eu)} comm + €7.000 contropartite</div></div>
+      <div class="kpi green"><h4>Contributo proposta</h4><div class="val">${eu(DATA.mart_prop_total)}</div><div class="sub">${eu(tt_p_eu)} comm + €7.000 contropartite</div></div>
+    </div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Referenza</th>
+          <th class="num">€ / bt prezzo</th>
+          <th class="num">€ contrib / bt</th>
+          <th class="num">Offerta</th>
+          <th class="num">Proposta</th>
+          <th class="num">Delta</th>
+          <th class="num">€ contrib offerta</th>
+          <th class="num">€ contrib proposta</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+    
+    <div class="note"><strong>Logica:</strong> Tagli concentrati su Bacardi (-110 bt) e Martini Rosso (-50 bt) e 42 Below 1L (-40 bt) per stare nei budget categoria S3 (vodka, rum, vermouth). Gli altri target restano invariati. Contributo commerciale ricalcolato proporzionalmente: € ${fmt(DATA.mart_prop_total - 7000)} comm + € 7.000 contropartite = € ${fmt(DATA.mart_prop_total)}.</div>
+  `;
+}
+
+// ============ MONTENEGRO TABs (S1 e S3 separate) ============
+function renderMontenegroFor(scenarioName, scnData) {
+  const offer = DATA.mont_offer;
+  const mont_alloc = {};
+  scnData.forEach(it => {
+    if (it.source === 'Montenegro') mont_alloc[it.name] = it.qty;
+  });
+  for (const n in offer) {
+    if (!(n in mont_alloc)) mont_alloc[n] = 0;
+  }
+  
+  let rows = '';
+  let tt_t_l = 0, tt_p_l = 0, tt_p_eu = 0;
+  let base_t_l = 0, base_p_l = 0;
+  
+  const baseNames = Object.keys(offer).filter(n => offer[n].type === 'base');
+  const extraNames = Object.keys(offer).filter(n => offer[n].type === 'extra');
+  
+  function renderRow(name, isNew = false) {
+    const o = offer[name] || {L:0, price:14.81, size:0.7, type:'extra'};
+    const actual_bt = mont_alloc[name] || 0;
+    const actual_l = actual_bt * o.size;
+    const target_bt = o.L > 0 ? Math.round(o.L / o.size) : 0;
+    
+    let cls = 'na';
+    if (isNew) cls = 'substitution';
+    else if (o.L === 0) cls = 'na';
+    else if (actual_l >= o.L * 0.95) cls = 'ok';
+    else if (actual_l >= o.L * 0.7) cls = 'warn';
+    else cls = 'err';
+    
+    const targetStr = isNew ? '<em style="color:#15803D">non in offerta</em>' :
+                      (o.L > 0 ? `${target_bt} bt / ${o.L} L` : '—');
+    const delta_bt = actual_bt - target_bt;
+    const delta_l = actual_l - o.L;
+    const dtCls = isNew ? 'delta-pos' : (delta_l < -0.5 ? 'delta-neg' : (delta_l > 0.5 ? 'delta-pos' : 'delta-zero'));
+    const dtStr = isNew ? `+${actual_bt} bt / +${fmt1(actual_l)} L` :
+                  (Math.abs(delta_l) < 0.5 ? '=' : `${delta_bt > 0 ? '+' : ''}${delta_bt} bt / ${delta_l > 0 ? '+' : ''}${fmt1(delta_l)} L`);
+    const extra = o.extra_eu ? `<small style="color:#888"> + €${fmt(o.extra_eu)} extra</small>` : '';
+    
+    if (o.type === 'base' && !isNew) { base_t_l += o.L; base_p_l += actual_l; }
+    tt_t_l += o.L;
+    tt_p_l += actual_l;
+    tt_p_eu += actual_bt * o.price;
+    
+    return `<tr class="row-${cls}">
+      <td>${name}${extra}</td>
+      <td class="num">${eu(o.price)}</td>
+      <td class="num">${targetStr}</td>
+      <td class="num">${actual_bt} bt / ${fmt1(actual_l)} L</td>
+      <td class="num ${dtCls}">${dtStr}</td>
+      <td class="num">${eu(actual_bt * o.price)}</td>
+    </tr>`;
+  }
+  
+  rows += `<tr><td colspan="6" style="background:#FAFAFC;font-size:10px;text-transform:uppercase;color:#666;letter-spacing:0.4px;font-weight:700;padding:10px 12px">Prodotti BASE (target tot. 832L → contributo €5.350 base)</td></tr>`;
+  baseNames.forEach(n => { rows += renderRow(n, false); });
+  rows += `<tr class="subtotals">
+    <td>Subtotale BASE</td>
+    <td></td>
+    <td class="num">${fmt(base_t_l)} L</td>
+    <td class="num">${fmt1(base_p_l)} L</td>
+    <td class="num" style="color:${base_p_l < base_t_l*0.95 ? '#DC2626' : '#059669'}">${fmt1(base_p_l - base_t_l)} L (${(base_p_l/base_t_l*100).toFixed(0)}%)</td>
+    <td></td>
+  </tr>`;
+  
+  rows += `<tr><td colspan="6" style="background:#FAFAFC;font-size:10px;text-transform:uppercase;color:#666;letter-spacing:0.4px;font-weight:700;padding:10px 12px">Prodotti EXTRA (contributi dedicati)</td></tr>`;
+  extraNames.forEach(n => { rows += renderRow(n, false); });
+  
+  const isS1 = scenarioName === 'S1';
+  if (isS1 && mont_alloc['Bulleit Bourbon 70cl']) {
+    rows += `<tr><td colspan="6" style="background:#ECFDF5;font-size:10px;text-transform:uppercase;color:#15803D;letter-spacing:0.4px;font-weight:700;padding:10px 12px">RICHIESTA NUOVA Nimbus → Mont</td></tr>`;
+    const actual_bt = mont_alloc['Bulleit Bourbon 70cl'];
+    const actual_l = actual_bt * 0.7;
+    rows += `<tr class="row-substitution">
+      <td><em>Bulleit Bourbon 70cl</em><small style="color:#888"> richiesta extra ~€${fmt(actual_l * 6.43)} contributo prorata</small></td>
+      <td class="num">€ 14,81</td>
+      <td class="num"><em style="color:#15803D">non in offerta</em></td>
+      <td class="num">${actual_bt} bt / ${fmt1(actual_l)} L</td>
+      <td class="num delta-pos">+${actual_bt} bt</td>
+      <td class="num">${eu(actual_bt * 14.81)}</td>
+    </tr>`;
+    tt_p_l += actual_l;
+    tt_p_eu += actual_bt * 14.81;
+  }
+  
+  rows += `<tr class="totals">
+    <td>TOTALE</td>
+    <td></td>
+    <td class="num">${fmt1(tt_t_l)} L</td>
+    <td class="num">${fmt1(tt_p_l)} L</td>
+    <td class="num" style="color:${tt_p_l < tt_t_l ? '#FCA5A5' : '#10B981'} !important">${tt_p_l - tt_t_l > 0 ? '+' : ''}${fmt1(tt_p_l - tt_t_l)} L</td>
+    <td class="num">${eu(tt_p_eu)}</td>
+  </tr>`;
+  
+  const contribProp = isS1 ? DATA.mont_prop_total_s1 : DATA.mont_prop_total_s3;
+  const contribDelta = contribProp - DATA.mont_target_total;
+  
+  let descrizione = '';
+  if (isS1) {
+    descrizione = 'In S1 Nimbus chiede a Montenegro di <strong>aggiungere Bulleit Bourbon 70cl</strong> (200 bt = 140 L) come nuova referenza. In cambio, contributo extra prorata stimato di €900. Tutti i target base ed extra restano allineati all\'offerta originale.';
+  } else {
+    descrizione = 'In S3 Nimbus accetta integralmente l\'offerta Montenegro originale. Tutti i target base ed extra coperti, contributo €13.052 invariato.';
+  }
+  
+  return `
+    <h2 style="margin-top:0">Offerta Montenegro — Scenario ${scenarioName}</h2>
+    <div class="subtitle">${descrizione}</div>
+    
+    <div class="kpi-bar">
+      <div class="kpi"><h4>Litri offerta</h4><div class="val">${fmt1(tt_t_l)} L</div><div class="sub">832 base + 350 extra</div></div>
+      <div class="kpi orange"><h4>Litri proposta</h4><div class="val">${fmt1(tt_p_l)} L</div><div class="sub">${(tt_p_l/tt_t_l*100).toFixed(0)}% copertura</div></div>
+      <div class="kpi"><h4>Contributo offerta</h4><div class="val">${eu(DATA.mont_target_total)}</div><div class="sub">5.350 base + 1.500 Botanist + 1.200 1800 + 5.002 Dobel</div></div>
+      <div class="kpi green"><h4>Contributo proposta</h4><div class="val">${eu(contribProp)}</div><div class="sub">${contribDelta > 0 ? '+€'+fmt(contribDelta)+' vs offerta' : (contribDelta < 0 ? '-€'+fmt(-contribDelta)+' vs offerta' : '= offerta')}</div></div>
+    </div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Referenza</th>
+          <th class="num">€ / bt</th>
+          <th class="num">Offerta Mont</th>
+          <th class="num">Proposta Nimbus</th>
+          <th class="num">Delta</th>
+          <th class="num">Costo proposta</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+// ============ CUSTOM COMPARISON TAB ============
+function renderCustom() {
+  const cats = DATA.cat_order;
+  const catOptions = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+  
+  return `
+    <h2 style="margin-top:0">Confronto custom — referenza per referenza</h2>
+    <div class="subtitle">Scegli categoria e tipo di confronto. La tabella mostra tutte le referenze allocate in quella categoria nei 3 scenari, con il dettaglio richiesto.</div>
+    
+    <div class="filters">
+      <div class="filter-group">
+        <label>Categoria</label>
+        <select id="filter-cat" onchange="updateCustom()">
+          <option value="ALL">Tutte le categorie</option>
+          ${catOptions}
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Mostra dettaglio</label>
+        <select id="filter-detail" onchange="updateCustom()">
+          <option value="full">Litri + costo + €/L</option>
+          <option value="litri">Solo litri</option>
+          <option value="costo">Solo costo</option>
+          <option value="prezzo">Solo €/unità</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Filtra fornitore</label>
+        <select id="filter-source" onchange="updateCustom()">
+          <option value="ALL">Tutti</option>
+          <option value="Diageo">Diageo</option>
+          <option value="Martini">Martini</option>
+          <option value="Montenegro">Montenegro</option>
+          <option value="Bernabei">Bernabei</option>
+          <option value="Partesa">Partesa</option>
+        </select>
+      </div>
+    </div>
+    
+    <div id="custom-table"></div>
+  `;
+}
+
+function updateCustom() {
+  const cat = document.getElementById('filter-cat').value;
+  const detail = document.getElementById('filter-detail').value;
+  const src = document.getElementById('filter-source').value;
+  
+  const allItems = {};  // {referenceName: {S1: item, S2: item, S3: item, cat: cat}}
+  
+  function addToMap(scn, scnName) {
+    scn.forEach(it => {
+      if (cat !== 'ALL' && it.cat !== cat) return;
+      if (src !== 'ALL' && it.source !== src) return;
+      const key = it.name;
+      if (!allItems[key]) allItems[key] = {cat: it.cat, source: it.source, size: it.size};
+      allItems[key][scnName] = it;
+    });
+  }
+  addToMap(DATA.s1, 'S1');
+  addToMap(DATA.s2, 'S2');
+  addToMap(DATA.s3, 'S3');
+  
+  // Group by category
+  const groupedByCat = {};
+  for (const name in allItems) {
+    const c = allItems[name].cat;
+    if (!groupedByCat[c]) groupedByCat[c] = [];
+    groupedByCat[c].push({name, ...allItems[name]});
+  }
+  
+  let html = '';
+  let cols = '';
+  if (detail === 'full') {
+    cols = `
+      <th class="num" colspan="3" style="border-right:1px solid #E0E0E5">S1</th>
+      <th class="num" colspan="3" style="border-right:1px solid #E0E0E5">S2</th>
+      <th class="num" colspan="3">S3</th>`;
+    var subcols = `
+      <th class="num">Litri</th><th class="num">Costo</th><th class="num">€/L</th>
+      <th class="num">Litri</th><th class="num">Costo</th><th class="num">€/L</th>
+      <th class="num">Litri</th><th class="num">Costo</th><th class="num">€/L</th>`;
+  } else {
+    cols = `<th class="num">S1</th><th class="num">S2</th><th class="num">S3</th>`;
+    var subcols = '';
+  }
+  
+  let rows = '';
+  for (const cName of DATA.cat_order) {
+    if (!groupedByCat[cName]) continue;
+    const items = groupedByCat[cName].sort((a,b) => a.name.localeCompare(b.name));
+    rows += `<tr class="cat-row"><td colspan="${detail==='full'?11:5}">${cName}</td></tr>`;
+    items.forEach(it => {
+      const s1 = it.S1, s2 = it.S2, s3 = it.S3;
+      function cell(item, what) {
+        if (!item) return '<td class="num muted">—</td>';
+        if (what === 'litri') return `<td class="num">${fmt1(item.qty * item.size)} L</td>`;
+        if (what === 'costo') return `<td class="num">${eu(item.qty * item.price)}</td>`;
+        if (what === 'prezzoL') return `<td class="num">${eu(item.price / item.size)}</td>`;
+        if (what === 'prezzo') return `<td class="num">${eu(item.price)}</td>`;
+      }
+      
+      let cells = '';
+      if (detail === 'full') {
+        cells = cell(s1,'litri') + cell(s1,'costo') + cell(s1,'prezzoL') +
+                cell(s2,'litri') + cell(s2,'costo') + cell(s2,'prezzoL') +
+                cell(s3,'litri') + cell(s3,'costo') + cell(s3,'prezzoL');
+      } else if (detail === 'litri') {
+        cells = cell(s1,'litri') + cell(s2,'litri') + cell(s3,'litri');
+      } else if (detail === 'costo') {
+        cells = cell(s1,'costo') + cell(s2,'costo') + cell(s3,'costo');
+      } else if (detail === 'prezzo') {
+        cells = cell(s1,'prezzo') + cell(s2,'prezzo') + cell(s3,'prezzo');
+      }
+      
+      rows += `<tr>
+        <td><span class="src src-${it.source}">${it.source}</span></td>
+        <td>${it.name}</td>
+        ${cells}
+      </tr>`;
+    });
+  }
+  
+  let table = '';
+  if (detail === 'full') {
+    table = `<table>
+      <thead>
+        <tr><th rowspan="2">Fornitore</th><th rowspan="2">Referenza</th>${cols}</tr>
+        <tr>${subcols}</tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  } else {
+    table = `<table>
+      <thead><tr><th>Fornitore</th><th>Referenza</th>${cols}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  }
+  
+  document.getElementById('custom-table').innerHTML = table || '<div class="note">Nessun risultato per i filtri selezionati.</div>';
+}
+
+// Init all tabs
+renderOverview();
+document.getElementById('tab-s1').innerHTML = renderScenario('S1', DATA.s1, DATA.s1c, DATA.s1_contrib);
+document.getElementById('tab-s2').innerHTML = renderScenario('S2', DATA.s2, DATA.s2c, DATA.s2_contrib);
+document.getElementById('tab-s3').innerHTML = renderScenario('S3', DATA.s3, DATA.s3c, DATA.s3_contrib);
+document.getElementById('tab-diageo').innerHTML = renderDiageo();
+document.getElementById('tab-martini').innerHTML = renderMartini();
+document.getElementById('tab-montenegro_s1').innerHTML = renderMontenegroFor('S1', DATA.s1);
+document.getElementById('tab-montenegro_s3').innerHTML = renderMontenegroFor('S3', DATA.s3);
+document.getElementById('tab-custom').innerHTML = renderCustom();
+updateCustom();
+</script>
+</body>
+</html>
